@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# Securite Thermique — Evaluation des risques (Stoessel)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application web d'evaluation des risques thermiques de procedes chimiques, implementant la demarche systematique de Francis Stoessel.
 
-Currently, two official plugins are available:
+## Installation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build production
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+## Tests
+
+```bash
+npm test
+```
+
+## Modules
+
+1. **Donnees du procede** — Saisie de TP, type reacteur, Cp, masse, MTT
+2. **Reaction principale** — Delta Hr, accumulation, calcul Delta Tad et MTSR
+3. **Reaction secondaire** — Delta Hd, TD24, comparaison MTSR vs TD24
+4. **TMRad** — Saisie directe ou estimation (mode expert)
+5. **Mode expert** — Estimation TMRad (ordre zero), TD24 (Van't Hoff)
+6. **Resultats** — Classe de criticite, diagramme thermique, export PDF
+
+## References
+
+- Stoessel, F. (2008). *Thermal Safety of Chemical Processes: Risk Assessment and Process Design*. Wiley-VCH. ISBN: 978-3-527-31712-7.
+- Chapitres 1-3, 6-7
+
+## Limitations
+
+- L'estimation TD24 par Van't Hoff utilise une approximation simplifiee (T_onset - 100 K)
+- Le TMRad est une valeur globale, non evaluee specifiquement a la temperature MTSR
+- L'application ne gere pas les systemes multi-reactions complexes
+- Export PDF avec mise en page simplifiee (pas de tableaux formates)
