@@ -3,6 +3,8 @@ import {
   convertToKJPerKg, calculateDeltaTad, calculateMTSR,
   estimateTMRad, estimateTD24, estimateHeatRateAtT, calculateTemperatureRise,
 } from './stoesselCalculations';
+import { assessSeverity } from './severityProbability';
+import { determineCriticalityClass } from './criticalityRules';
 
 describe('convertToKJPerKg', () => {
   it('returns value as-is for kJ/kg unit', () => {
@@ -84,5 +86,24 @@ describe('calculateTemperatureRise', () => {
   it('divides heat rate by Cp', () => {
     // 100 W/kg / 2.0 kJ/(kg·K) = 100/2000 K/s = 0.05 K/s
     expect(calculateTemperatureRise(100, 2.0)).toBeCloseTo(0.05, 4);
+  });
+});
+
+describe('RX19 end-to-end example', () => {
+  it('produces expected results for Amination RX19', () => {
+    const deltaHr_kJ_kg = convertToKJPerKg(-175, 'kJ/mol', 382);
+    expect(deltaHr_kJ_kg).toBeCloseTo(-458.1, 1);
+
+    const deltaTad = calculateDeltaTad(deltaHr_kJ_kg, 100, 3.2);
+    expect(deltaTad).toBeCloseTo(143.2, 0);
+
+    const severity = assessSeverity(deltaTad);
+    expect(severity).toBe('medium');
+
+    const MTSR = calculateMTSR(180, deltaTad);
+    expect(MTSR).toBeCloseTo(323.2, 0);
+
+    const { criticalityClass } = determineCriticalityClass(180, MTSR, 280, 230, null);
+    expect(criticalityClass).toBe(4); // MTSR > MTT, TD24 >= MTT
   });
 });
