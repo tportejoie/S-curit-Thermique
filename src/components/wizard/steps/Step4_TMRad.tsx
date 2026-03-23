@@ -1,15 +1,10 @@
 import { useThermalStore } from '../../../store/useThermalStore';
 import { InputField } from '../../ui/InputField';
 import { STRINGS } from '../../../constants/strings.fr';
+import { parseNum } from '../../../utils/parseNum';
 
 export function Step4_TMRad() {
   const { tmradData, setTMRadData } = useThermalStore();
-
-  const parseNum = (val: string): number | null => {
-    if (val === '') return null;
-    const n = parseFloat(val);
-    return isNaN(n) ? null : n;
-  };
 
   return (
     <div>

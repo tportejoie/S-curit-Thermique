@@ -43,6 +43,14 @@ describe('calculateDeltaTad', () => {
   it('returns 0 for 0% accumulation', () => {
     expect(calculateDeltaTad(458.1, 0, 3.2)).toBe(0);
   });
+
+  it('throws if Cp is zero', () => {
+    expect(() => calculateDeltaTad(458.1, 100, 0)).toThrow('Cp must be positive');
+  });
+
+  it('throws if Cp is negative', () => {
+    expect(() => calculateDeltaTad(458.1, 100, -1)).toThrow('Cp must be positive');
+  });
 });
 
 describe('calculateMTSR', () => {
@@ -87,6 +95,14 @@ describe('calculateTemperatureRise', () => {
     // 100 W/kg / 2.0 kJ/(kg·K) = 100/2000 K/s = 0.05 K/s
     expect(calculateTemperatureRise(100, 2.0)).toBeCloseTo(0.05, 4);
   });
+
+  it('throws if Cp is zero', () => {
+    expect(() => calculateTemperatureRise(100, 0)).toThrow('Cp must be positive');
+  });
+
+  it('throws if Cp is negative', () => {
+    expect(() => calculateTemperatureRise(100, -1)).toThrow('Cp must be positive');
+  });
 });
 
 describe('RX19 end-to-end example', () => {
@@ -103,7 +119,7 @@ describe('RX19 end-to-end example', () => {
     const MTSR = calculateMTSR(180, deltaTad);
     expect(MTSR).toBeCloseTo(323.2, 0);
 
-    const { criticalityClass } = determineCriticalityClass(180, MTSR, 280, 230, null);
+    const { criticalityClass } = determineCriticalityClass(MTSR, 280, 230, null);
     expect(criticalityClass).toBe(4); // MTSR > MTT, TD24 >= MTT
   });
 });

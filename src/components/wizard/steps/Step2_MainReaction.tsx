@@ -2,16 +2,11 @@ import { useThermalStore } from '../../../store/useThermalStore';
 import { InputField } from '../../ui/InputField';
 import { STRINGS } from '../../../constants/strings.fr';
 import { MOLAR_MASS_MIN, MOLAR_MASS_MAX } from '../../../constants/stoessel.constants';
+import { parseNum } from '../../../utils/parseNum';
 
 export function Step2_MainReaction() {
   const { mainReaction, setMainReaction, getCalculatedResults } = useThermalStore();
   const results = getCalculatedResults();
-
-  const parseNum = (val: string): number | null => {
-    if (val === '') return null;
-    const n = parseFloat(val);
-    return isNaN(n) ? null : n;
-  };
 
   const molarMassError = mainReaction.deltaHrUnit === 'kJ/mol' && mainReaction.molarMass !== null
     && (mainReaction.molarMass < MOLAR_MASS_MIN || mainReaction.molarMass > MOLAR_MASS_MAX)

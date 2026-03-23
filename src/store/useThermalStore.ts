@@ -135,7 +135,7 @@ export const useThermalStore = create<ThermalStore>()(
             ? assessProbability(TMRad_effective) : null;
 
           const { criticalityClass, messageKey: criticalityMessageKey } =
-            determineCriticalityClass(TP, MTSR, TD24_effective, MTT, TMRad_effective);
+            determineCriticalityClass(MTSR, TD24_effective, MTT, TMRad_effective);
 
           return {
             deltaHr_kJ_kg, deltaTad, MTSR, severity, probability,

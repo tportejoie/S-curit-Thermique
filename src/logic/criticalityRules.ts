@@ -12,7 +12,6 @@ export interface CriticalityResult {
 
 // Classes 1-5, Chapter 3.3.6, Stoessel p.68-71
 export function determineCriticalityClass(
-  _TP: number,
   MTSR: number,
   TD24: number | null,
   MTT: number,

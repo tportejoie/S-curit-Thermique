@@ -18,6 +18,7 @@ export function calculateDeltaTad(
   accumulation_pct: number,
   Cp: number
 ): number {
+  if (Cp <= 0) throw new Error('Cp must be positive');
   return (Math.abs(deltaHr_kJ_kg) * accumulation_pct / 100) / Cp;
 }
 
@@ -58,5 +59,6 @@ export function estimateHeatRateAtT(
 // Module 5c — Temperature rise rate (Stoessel p.42)
 // q_T in W/kg, Cp in kJ/(kg·K), result in K/s
 export function calculateTemperatureRise(q_T: number, Cp: number): number {
+  if (Cp <= 0) throw new Error('Cp must be positive');
   return q_T / (Cp * 1000); // W/kg divided by J/(kg·K)
 }
