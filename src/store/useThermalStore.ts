@@ -39,7 +39,7 @@ interface ThermalStore {
 }
 
 const initialProcessData: ProcessData = {
-  TP: null, reactorType: '', operatingMode: '',
+  studyReference: '', TP: null, reactorType: '', operatingMode: '',
   Cp: null, mass: null, MTT: null,
 };
 
@@ -77,6 +77,7 @@ export const useThermalStore = create<ThermalStore>()(
 
       loadExample: () => set({
         processData: {
+          studyReference: 'RX19 — Amination (Stoessel, Exemple 3.3)',
           TP: 180, reactorType: 'batch', operatingMode: 'isothermal',
           Cp: 3.2, mass: 768, MTT: 230,
         },

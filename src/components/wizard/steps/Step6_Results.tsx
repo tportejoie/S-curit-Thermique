@@ -31,7 +31,10 @@ export function Step6_Results() {
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-[#1e293b] mb-4">{STRINGS.step6Title}</h2>
+      <h2 className="text-lg font-bold text-[#1e293b] mb-1">{STRINGS.step6Title}</h2>
+      {processData.studyReference && (
+        <p className="text-sm text-[#64748b] mb-4">{processData.studyReference}</p>
+      )}
 
       {/* Criticality badge - prominent */}
       <div className="text-center mb-6">

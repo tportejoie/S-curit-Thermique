@@ -11,6 +11,7 @@ export const STRINGS = {
   step6Title: 'Resultats',
 
   // Step 1 fields
+  fieldStudyReference: 'Reference de l\'etude',
   fieldTP: 'Temperature de procede',
   fieldReactorType: 'Type de reacteur',
   fieldOperatingMode: 'Mode operatoire',

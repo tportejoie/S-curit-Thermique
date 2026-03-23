@@ -1,4 +1,5 @@
 export interface ProcessData {
+  studyReference: string;
   TP: number | null;
   reactorType: '' | 'batch' | 'semi-batch' | 'cstr' | 'tubular';
   operatingMode: '' | 'isothermal' | 'polytropic' | 'isoperibolic' | 'adiabatic';

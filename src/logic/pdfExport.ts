@@ -4,7 +4,7 @@ import { STRINGS } from '../constants/strings.fr';
 import type { CalculatedResults } from '../types/thermal.types';
 
 interface StoreSnapshot {
-  processData: { TP: number | null; reactorType: string; operatingMode: string; Cp: number | null; mass: number | null; MTT: number | null };
+  processData: { studyReference: string; TP: number | null; reactorType: string; operatingMode: string; Cp: number | null; mass: number | null; MTT: number | null };
   mainReaction: { deltaHr: number | null; deltaHrUnit: string; molarMass: number | null; accumulation: number | null };
   secondaryReaction: { deltaHd: number | null; TD24: number | null };
   tmradData: { TMRad: number | null };
@@ -42,6 +42,10 @@ export async function generatePDF(store: StoreSnapshot): Promise<void> {
   addLine(STRINGS.pdfTitle, 16, true);
   y += 2;
   addLine(`Date: ${new Date().toLocaleDateString('fr-FR')}  |  ID: ${Date.now()}`, 9);
+  if (store.processData.studyReference) {
+    y += 2;
+    addLine(`Reference: ${store.processData.studyReference}`, 11, true);
+  }
   y += 6;
 
   addLine('Donnees d\'entree', 12, true);

@@ -20,6 +20,16 @@ export function Step1_ProcessData() {
     <div>
       <h2 className="text-lg font-bold text-[#1e293b] mb-4">{STRINGS.step1Title}</h2>
 
+      <div className="mb-4">
+        <InputField
+          id="studyReference" label={STRINGS.fieldStudyReference}
+          type="text"
+          value={processData.studyReference}
+          onChange={(v) => setProcessData({ studyReference: v })}
+          placeholder="Ex: RX19 — Amination batch"
+        />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
         <InputField
           id="TP" label={STRINGS.fieldTP} unit="°C" required
